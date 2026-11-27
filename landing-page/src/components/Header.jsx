@@ -47,7 +47,7 @@ export default function Header() {
       return base.endsWith('/login') ? base : `${base.replace(/\/$/, '')}/login`;
     }
 
-    return 'https://book-distribution-h663.vercel.app/login';
+    return 'https://book-distribution-h663.vercel.app/';
   };
 
   const adminLoginUrl = getAdminLoginUrl();
