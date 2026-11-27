@@ -1,6 +1,17 @@
 import React, { useState, useEffect } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { BookOpen, Menu, X, Shield, Award, Users, Sparkles, ChevronRight, ArrowRight, Mail } from 'lucide-react';
+import { 
+  BookOpen, 
+  Menu, 
+  X, 
+  Shield, 
+  Award, 
+  Sparkles, 
+  ChevronRight, 
+  ArrowRight, 
+  Mail,
+  ExternalLink
+} from 'lucide-react';
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -14,6 +25,32 @@ export default function Header() {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  // Automatic Local or Live Admin URL based on window.location
+  const getAdminLoginUrl = () => {
+    if (typeof window === 'undefined') return 'http://localhost:5174/login';
+    const hostname = window.location.hostname;
+    const isLocalhost =
+      hostname === 'localhost' ||
+      hostname === '127.0.0.1' ||
+      hostname.startsWith('192.168.') ||
+      hostname.endsWith('.local');
+
+    if (isLocalhost) {
+      // Local development environment: automatically uses current host on port 5174
+      return `${window.location.protocol}//${hostname}:5174/login`;
+    }
+
+    // Live Production Cloud environment: uses env variable or production domain
+    if (import.meta.env?.VITE_ADMIN_URL) {
+      const base = import.meta.env.VITE_ADMIN_URL;
+      return base.endsWith('/login') ? base : `${base.replace(/\/$/, '')}/login`;
+    }
+
+    return 'https://book-distribution-h663.vercel.app/login';
+  };
+
+  const adminLoginUrl = getAdminLoginUrl();
 
   const navLinks = [
     { name: 'Home', path: '/' },
@@ -42,7 +79,7 @@ export default function Header() {
                 className="w-full h-full object-contain rounded-xl"
               />
             </div>
-            <div>
+            <div className="text-left">
               <div className="flex items-center gap-2">
                 <span className="text-xl font-extrabold tracking-wider text-slate-900 font-cinzel">ISKCON</span>
                 <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-gradient-to-r from-saffron-100 to-amber-100 text-saffron-900 border border-saffron-300 font-bold tracking-widest uppercase">
@@ -72,11 +109,14 @@ export default function Header() {
             ))}
           </nav>
 
-          {/* Right Action: Luxury Login CTA */}
+          {/* Right Action: Luxury Auto Local / Live Login CTA */}
           <div className="hidden md:flex items-center gap-3">
-            <Link
-              to="/login"
-              className="relative inline-flex items-center justify-center px-5 py-2.5 text-xs lg:text-sm font-bold text-white transition-all duration-300 rounded-xl overflow-hidden group bg-gradient-to-r from-saffron-600 via-amber-600 to-saffron-600 hover:from-saffron-500 hover:to-amber-500 shadow-md shadow-saffron-600/30 hover:scale-[1.02] border border-saffron-400/80 active:scale-95"
+            <a
+              href={adminLoginUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="relative inline-flex items-center justify-center px-5 py-2.5 text-xs lg:text-sm font-bold text-white transition-all duration-300 rounded-xl overflow-hidden group bg-gradient-to-r from-saffron-600 via-amber-600 to-saffron-600 hover:from-saffron-500 hover:to-amber-500 shadow-md shadow-saffron-600/30 hover:scale-[1.02] border border-saffron-400/80 active:scale-95 cursor-pointer"
+              title="Open Sankirtan Admin Portal Login"
             >
               {/* Animated Sheen highlight */}
               <div className="absolute inset-0 w-1/2 h-full bg-white/20 skew-x-12 -translate-x-full group-hover:translate-x-[300%] transition-transform duration-1000 ease-in-out"></div>
@@ -85,7 +125,7 @@ export default function Header() {
                 <span>Login</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </span>
-            </Link>
+            </a>
           </div>
 
           {/* Mobile Menu Toggle Button */}
@@ -104,7 +144,7 @@ export default function Header() {
 
       {/* Mobile Dropdown Menu with animation */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-white/98 border-b border-amber-200 px-4 pt-3 pb-6 space-y-2 backdrop-blur-xl shadow-xl mt-2">
+        <div className="md:hidden bg-white/98 border-b border-amber-200 px-4 pt-3 pb-6 space-y-2 backdrop-blur-xl shadow-xl mt-2 text-left">
           {navLinks.map((item) => (
             <NavLink
               key={item.name}
@@ -122,15 +162,19 @@ export default function Header() {
               <ChevronRight className="w-4 h-4 text-slate-400" />
             </NavLink>
           ))}
+
+          {/* Mobile Action Button */}
           <div className="pt-3">
-            <Link
-              to="/login"
+            <a
+              href={adminLoginUrl}
+              target="_blank"
+              rel="noreferrer"
               onClick={() => setMobileMenuOpen(false)}
-              className="w-full flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-base font-bold text-white bg-gradient-to-r from-saffron-600 to-amber-600 shadow-md shadow-saffron-600/30 border border-saffron-500"
+              className="w-full flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-base font-bold text-white bg-gradient-to-r from-saffron-600 to-amber-600 shadow-md shadow-saffron-600/30 border border-saffron-500 cursor-pointer"
             >
               <span>Login to Sankirtan Portal</span>
               <ArrowRight className="w-4 h-4" />
-            </Link>
+            </a>
           </div>
         </div>
       )}

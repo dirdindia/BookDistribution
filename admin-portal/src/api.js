@@ -21,7 +21,7 @@ export const getBaseUrl = () => {
   }
 
   // Live Production Server URL (from Vite environment or fallback)
-  return import.meta.env.VITE_API_URL || 'https://api.iskconbookdistribution.org/api/v1';
+  return import.meta.env.VITE_API_URL || 'https://bookdistribution.onrender.com/api/v1';
 };
 
 // ================= GLOBAL LOADER EVENT REGISTRY =================
