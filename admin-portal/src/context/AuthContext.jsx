@@ -11,11 +11,13 @@ export function AuthProvider({ children }) {
     if (saved && token) {
       try {
         const parsed = JSON.parse(saved);
-        if (parsed.temple === 'ISKCON Delhi (Glory of India)' && parsed.level === 0) {
-          parsed.temple = 'Pan-India Headquarters';
-        }
-        if (parsed.location === 'Delhi NCR' && parsed.level === 0) {
-          parsed.location = 'National ISKCON Directorate';
+        if (parsed.level === 0) {
+          if (parsed.temple === 'ISKCON Delhi (Glory of India)' || parsed.temple === 'Pan-India Headquarters' || !parsed.temple) {
+            parsed.temple = 'Super Admin';
+          }
+          if (parsed.location === 'Delhi NCR' || parsed.location === 'National ISKCON Directorate' || !parsed.location) {
+            parsed.location = 'All India';
+          }
         }
         return parsed;
       } catch (e) {
@@ -73,8 +75,8 @@ export function AuthProvider({ children }) {
           level: user.level ?? 0,
           roleTitle: user.roleTitle || `Level ${user.level} Administrator`,
           spiritualName: user.spiritualName || user.materialName,
-          temple: user.temple || user.templeId?.name || (user.level === 0 ? 'Pan-India Headquarters' : ''),
-          location: user.location || user.locationId?.name || (user.level === 0 ? 'National ISKCON Directorate' : ''),
+          temple: user.level === 0 ? 'Super Admin' : (user.temple || user.templeId?.name || ''),
+          location: user.level === 0 ? 'All India' : (user.location || user.locationId?.name || ''),
           avatar:
             user.avatar ||
             'https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&q=80&w=256'

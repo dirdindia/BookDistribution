@@ -217,13 +217,13 @@ export default function AdminLayout() {
           <div className="hidden lg:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-amber-50 via-orange-50/70 to-amber-100/50 border border-amber-300 text-xs shadow-2xs font-medium text-stone-800">
             <div className="flex items-center gap-1">
               <MapPin className="w-3.5 h-3.5 text-saffron-600 shrink-0" />
-              <span>Zone: <strong className="text-stone-900 font-bold">{currentUser?.zoneName || currentUser?.locationName || currentUser?.location || 'National'}</strong></span>
+              <span>Zone: <strong className="text-stone-900 font-bold">{currentUser?.level === 0 ? 'All India' : (currentUser?.zoneName || currentUser?.locationName || currentUser?.location || 'National')}</strong></span>
             </div>
             <span className="text-amber-400 font-bold">•</span>
-            <div className="flex items-center gap-1">
+            {/* <div className="flex items-center gap-1">
               <Building2 className="w-3.5 h-3.5 text-amber-700 shrink-0" />
-              <span>Temple: <strong className="text-stone-900 font-bold">{currentUser?.templeName || currentUser?.temple || (currentUser?.level === 0 ? 'Pan-India Headquarters' : 'ISKCON')}</strong></span>
-            </div>
+              <span>Temple: <strong className="text-stone-900 font-bold">{currentUser?.level === 0 ? 'Super Admin' : (currentUser?.templeName || currentUser?.temple || 'ISKCON')}</strong></span>
+            </div> */}
             {currentUser?.categoryName && (
               <>
                 <span className="text-amber-400 font-bold">•</span>
@@ -304,9 +304,11 @@ export default function AdminLayout() {
                 <span className="text-xs font-bold text-slate-900 block truncate max-w-[130px] font-cinzel">
                   {currentUser?.spiritualName}
                 </span>
-                <span className="text-[10px] text-saffron-800 font-medium block">
-                  {currentUser?.location || currentUser?.temple}
-                </span>
+                {currentUser?.level !== 0 && (
+                  <span className="text-[10px] text-saffron-800 font-medium block">
+                    {currentUser?.location || currentUser?.temple}
+                  </span>
+                )}
               </div>
               <button
                 onClick={handleLogout}
@@ -327,12 +329,12 @@ export default function AdminLayout() {
         <div className="flex items-center gap-2">
           <span className="flex items-center gap-1">
             <MapPin className="w-3 h-3 text-saffron-600 shrink-0" />
-            <span>Zone: <strong>{currentUser?.zoneName || currentUser?.locationName || currentUser?.location || 'All India'}</strong></span>
+            <span>Zone: <strong>{currentUser?.level === 0 ? 'All India' : (currentUser?.zoneName || currentUser?.locationName || currentUser?.location || 'All India')}</strong></span>
           </span>
           <span className="text-amber-400 font-bold">•</span>
           <span className="flex items-center gap-1">
             <Building2 className="w-3 h-3 text-amber-700 shrink-0" />
-            <span>Temple: <strong>{currentUser?.templeName || currentUser?.temple || 'ISKCON'}</strong></span>
+            <span>Temple: <strong>{currentUser?.level === 0 ? 'Super Admin' : (currentUser?.templeName || currentUser?.temple || 'ISKCON')}</strong></span>
           </span>
           {currentUser?.categoryName && (
             <>
@@ -400,7 +402,7 @@ export default function AdminLayout() {
             {/* Dynamic Role Badge Card (Collapsed Icon on Desktop) */}
             {isCollapsed && (
               <div 
-                title={`Level ${currentUser?.level ?? 0}: ${currentUser?.roleTitle?.split('(')[0] || 'Admin'}\n${currentUser?.temple || currentUser?.location || ''}`}
+                title={`Level ${currentUser?.level ?? 0}: ${currentUser?.roleTitle?.split('(')[0] || 'Admin'}\n${currentUser?.level === 0 ? 'Super Admin' : (currentUser?.temple || currentUser?.location || '')}`}
                 className="hidden lg:flex flex-col items-center justify-center p-2 rounded-2xl bg-gradient-to-br from-amber-50 via-orange-50/70 to-amber-100/50 border border-amber-200/90 shadow-2xs"
               >
                 <span className="w-9 h-9 rounded-xl bg-saffron-600 text-white text-xs font-black flex items-center justify-center font-mono shadow-xs">
@@ -426,11 +428,11 @@ export default function AdminLayout() {
                 <div className="mt-2 pt-2 border-t border-amber-200/80 space-y-1 text-[11px] text-stone-700 font-medium">
                   <div className="flex items-center gap-1.5 truncate">
                     <MapPin className="w-3.5 h-3.5 text-saffron-600 shrink-0" />
-                    <span>Zone: <strong className="text-stone-900">{currentUser?.zoneName || currentUser?.locationName || currentUser?.location || 'All India'}</strong></span>
+                    <span>Zone: <strong className="text-stone-900">{currentUser?.level === 0 ? 'All India' : (currentUser?.zoneName || currentUser?.locationName || currentUser?.location || 'All India')}</strong></span>
                   </div>
                   <div className="flex items-center gap-1.5 truncate">
                     <Building2 className="w-3.5 h-3.5 text-amber-700 shrink-0" />
-                    <span>Temple: <strong className="text-stone-900">{currentUser?.templeName || currentUser?.temple || (currentUser?.level === 0 ? 'Pan-India' : 'ISKCON')}</strong></span>
+                    <span>Temple: <strong className="text-stone-900">{currentUser?.level === 0 ? 'Super Admin' : (currentUser?.templeName || currentUser?.temple || '')}</strong></span>
                   </div>
                   {currentUser?.categoryName && (
                     <div className="flex items-center gap-1.5 truncate">

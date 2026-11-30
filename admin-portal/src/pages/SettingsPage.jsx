@@ -206,7 +206,7 @@ export default function SettingsPage() {
               </span>
             </div>
             <p className="text-xs text-slate-500 font-medium truncate mt-0.5">
-              {currentUser?.roleTitle || 'Portal Administrator'} • {currentUser?.temple || currentUser?.location || 'National ISKCON Directorate'}
+              {currentUser?.roleTitle || 'Portal Administrator'} • {currentUser?.level === 0 ? 'Super Admin' : (currentUser?.temple || currentUser?.location || 'ISKCON')}
             </p>
             <div className="flex items-center gap-3 text-[11px] text-slate-400 font-mono mt-1">
               <span>{currentUser?.email || 'admin@iskcon.org'}</span>
@@ -542,7 +542,7 @@ export default function SettingsPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs">
               <div>
                 <span className="text-slate-400 block text-[11px]">Associated Temple:</span>
-                <strong className="text-slate-800">{currentUser?.temple || 'National Directorate'}</strong>
+                <strong className="text-slate-800">{currentUser?.level === 0 ? 'Super Admin' : (currentUser?.temple || 'ISKCON')}</strong>
               </div>
               <div>
                 <span className="text-slate-400 block text-[11px]">Official Username:</span>
